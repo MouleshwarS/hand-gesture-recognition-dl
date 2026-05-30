@@ -1,9 +1,7 @@
 # Hand Gesture Recognition Using OpenCV and Tensorflow
-
 Designed a Convolutional Neural Network (CNN) model to predict gestures of the American Sign Language MNIST dataset.
 
 ## Dataset Description
-
 The dataset contains `28x28` images of `24` out of `26` letters of the English alphabet (J and Z are not present in the dataset as they are not static gestures). These images have greyscale values between `0` to `255` and are stored in separate csv files, with the size of each file being approximately half of the standard MNIST dataset.
 
 To create new data, an image pipeline was used based on ImageMagick and included cropping to hands-only, gray-scaling, resizing, and then creating at least `50+` variations to enlarge the quantity. The modification and expansion strategy was filters ('Mitchell', 'Robidoux', 'Catrom', 'Spline', 'Hermite'), along with `5%` random pixelation, `+/- 15%` brightness/contrast, and finally `3` degrees rotation. Because of the tiny size of the images, these modifications effectively alter the resolution and class separation in interesting and controllable ways.
@@ -11,7 +9,6 @@ To create new data, an image pipeline was used based on ImageMagick and included
 * URL: https://www.kaggle.com/datasets/datamunge/sign-language-mnist
 
 ### Training Dataset
-
 <table>
   <thead>
     <tr>
@@ -41,7 +38,6 @@ To create new data, an image pipeline was used based on ImageMagick and included
 Before being used to train the model, the above dataset has been augmented and normalized to introduce variations in the dataset and to improve the model's performance respectively.
 
 ### Test Dataset
-
 <table>
   <thead>
     <tr>
@@ -69,7 +65,6 @@ Before being used to train the model, the above dataset has been augmented and n
 </table>
 
 ## CNN
-
 The Conv2D, MaxPool2D, Flatten and Dense layers of the Sequential module of the Keras library in Python were used to implement the CNN model.
 * Activation functions:
   * LeakyReLU with alpha = `0.01` has been used for the convolution and hidden computation layers
@@ -80,5 +75,4 @@ The Conv2D, MaxPool2D, Flatten and Dense layers of the Sequential module of the 
   * The samples have been shuffled before each epoch to improve the performance of the model
 
 ## Results
-
 The model was tested using the test dataset and it was found that the model could accurately predict gestures up to a considerable extent, with the testing accuracy being higher than the training accuracy.
