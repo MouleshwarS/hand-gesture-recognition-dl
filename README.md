@@ -1,14 +1,15 @@
 # Hand Gesture Recognition Using PyTorch and Gradio
-Designed and trained a Convolutional Neural Network (CNN) in PyTorch to classify static American Sign Language (ASL) fingerspelling gestures from the Sign Language MNIST dataset, complete with an interactive Gradio web interface powered by the PyTorch model for real-time image and webcam inference. Also includes a TensorFlow/Keras CNN baseline notebook for comparison.
+Designed and trained a Convolutional Neural Network (CNN) in PyTorch to classify static American Sign Language (ASL) fingerspelling gestures from the Sign Language MNIST dataset, complete with exploratory data analysis, a TensorFlow/Keras baseline, and an interactive Gradio web interface for real-time image and webcam inference.
 
 ## Project Structure
+- `HGR_EDA.ipynb` — Exploratory Data Analysis covering class balance across splits, 24-class gesture grids, pixel intensity/contrast distributions, class-average prototype heatmaps (`E`/`M`/`S` overlap analysis), and 2D PCA projections.
 - `HGR_PyTorch.ipynb` — Primary PyTorch implementation featuring a stratified train/validation split, `SignLanguageCNN` training with best-checkpoint saving, per-class confidence and sensitivity/specificity analysis, confusion matrix, and misclassification inspection.
+- `HGR_Tensorflow.ipynb` — Baseline TensorFlow/Keras CNN implementation for Sign Language MNIST classification.
 - `ASL_Gradio_App.ipynb` — Interactive Gradio UI powered by the trained PyTorch model (`best_sign_language_cnn.pth`), supporting image uploads, webcam capture, and preloaded test samples.
 - `HGR_Images.ipynb` — Utility script to export sample `28x28` grayscale images per ASL letter from the CSV dataset.
-- `HGR_Tensorflow.ipynb` — Baseline TensorFlow/Keras CNN implementation for Sign Language MNIST classification.
 - `best_sign_language_cnn.pth` — Saved PyTorch model weights from the lowest validation-loss checkpoint.
 - `sample_images/` — Labeled `28x28` sample images (`A`–`Y`, excluding `J` and `Z`) for instant testing in Gradio.
-- `requirements.txt` — Python dependencies required to run the PyTorch model and Gradio app.
+- `requirements.txt` — Python dependencies required to run the notebooks and Gradio app.
 
 ## Dataset Description
 The dataset contains `28x28` grayscale images (`0`–`255`) of `24` out of `26` letters of the English alphabet (`J` and `Z` are omitted as they require motion). The raw data is provided as flattened pixel rows across separate training and test CSV files.
