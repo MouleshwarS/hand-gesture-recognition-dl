@@ -1,0 +1,11 @@
+# Datasets
+*.csv
+
+# Temp folders & checkpoints
+.ipynb_checkpoints/
+gradio/
+flagged/
+__pycache__/
+
+# Legacy Keras weights (remove this line if you want to push CNN_HGR.h5)
+CNN_HGR.h5

@@ -1,0 +1,13 @@
+torch
+torchvision
+torchinfo
+gradio
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+Pillow
+tqdm
+# Optional (for HGR_Tensorflow.ipynb):
+# tensorflow
