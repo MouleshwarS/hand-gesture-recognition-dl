@@ -26,12 +26,12 @@ To prevent test-set leakage during hyperparameter and learning-rate scheduling, 
 
 | Split | Samples | Columns / Shape | Purpose |
 | :--- | :---: | :---: | :--- |
-| **Training (`X_tr`)** | `23,336` | `28 x 28 x 1` (from `27,455` train rows) | Model weight updates with online data augmentation |
+| **Training (`X_tr`)** | `23,336` | `28 x 28 x 1` (from `27,455` train rows) | Model training with online data augmentation |
 | **Validation (`X_val`)** | `4,119` | `28 x 28 x 1` (15% stratified split) | Learning-rate scheduling (`ReduceLROnPlateau`) & best-model checkpointing |
 | **Test (`X_test`)** | `7,172` | `28 x 28 x 1` (`785` CSV columns) | Unbiased final accuracy, confidence margin, and confusion matrix evaluation |
 
 ### Preprocessing & Data Augmentation
-- **Label Remapping:** Raw CSV labels (`0`–`24`, skipping `9` for `J`) are remapped cleanly to contiguous class indices `0`–`23`.
+- **Label Remapping:** Raw CSV labels (`0`–`24`, skipping `9` for `J`) are remapped to contiguous class indices `0`–`23`.
 - **Normalization:** All splits are scaled to tensors and standardized with `mean=[0.5], std=[0.5]`.
 - **Training Augmentation (`torchvision.transforms`):** Applied exclusively to the training split to improve real-world robustness:
   - `ColorJitter(brightness=0.35, contrast=0.35)`
@@ -58,7 +58,7 @@ Implemented in PyTorch (`SignLanguageCNN`) using three convolutional feature-ext
 
 ### Option 1: Run Instantly in Google Colab (Zero Setup)
 1. Click the **Open in Colab** badge at the top of this README.
-2. Run all cells (`Runtime → Run all`)—the notebook automatically clones the model weights and sample images and launches an interactive Gradio web interface in your browser.
+2. Run all cells (`Runtime → Run all`)—the notebook automatically clones the model weights and sample images and launches an interactive Gradio web interface in the browser.
 
 ### Option 2: Run Locally
 1. **Clone the repository and install dependencies:**
