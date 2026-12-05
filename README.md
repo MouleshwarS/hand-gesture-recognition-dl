@@ -1,4 +1,7 @@
 # Hand Gesture Recognition Using PyTorch and Gradio
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MouleshwarS/hand-gesture-recognition-dl/blob/main/ASL_Gradio_App.ipynb)
+
 Designed and trained a Convolutional Neural Network (CNN) in PyTorch to classify static American Sign Language (ASL) fingerspelling gestures from the Sign Language MNIST dataset, complete with exploratory data analysis, a TensorFlow/Keras baseline, and an interactive Gradio web interface for real-time image and webcam inference.
 
 ## Project Structure
@@ -52,6 +55,14 @@ Implemented in PyTorch (`SignLanguageCNN`) using three convolutional feature-ext
 - **Evaluation:** Includes per-class Sensitivity, Specificity, Precision, Recall, F1-Score, Top-1 vs. Top-2 confidence margins, a 24-class confusion matrix, and a visual grid of all misclassified test samples.
 
 ## Quick Start
-1. **Install dependencies:**
+
+### Option 1: Run Instantly in Google Colab (Zero Setup)
+1. Click the **Open in Colab** badge at the top of this README.
+2. Run all cells (`Runtime → Run all`)—the notebook automatically clones the model weights and sample images and launches an interactive Gradio web interface in your browser.
+
+### Option 2: Run Locally
+1. **Clone the repository and install dependencies:**
    ```bash
+   git clone [https://github.com/MouleshwarS/hand-gesture-recognition-dl.git](https://github.com/MouleshwarS/hand-gesture-recognition-dl.git)
+   cd hand-gesture-recognition-dl
    pip install -r requirements.txt
