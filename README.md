@@ -2,11 +2,11 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MouleshwarS/hand-gesture-recognition-dl/blob/main/ASL_Gradio_App.ipynb)
 
-Designed and trained a Convolutional Neural Network (CNN) in PyTorch to classify static American Sign Language (ASL) fingerspelling gestures from the Sign Language MNIST dataset, complete with exploratory data analysis, a TensorFlow/Keras baseline, and an interactive Gradio web interface for real-time image and webcam inference.
+Designed and trained a Convolutional Neural Network (CNN) in PyTorch to classify static American Sign Language (ASL) hand gestures from the Sign Language MNIST dataset, and an interactive Gradio web interface for real-time image and webcam inference.
 
 ## Project Structure
 - `HGR_EDA.ipynb` — Exploratory Data Analysis covering class balance across splits, 24-class gesture grids, pixel intensity/contrast distributions, class-average prototype heatmaps (`E`/`M`/`S` overlap analysis), and 2D PCA projections.
-- `HGR_PyTorch.ipynb` — Primary PyTorch implementation featuring a stratified train/validation split, `SignLanguageCNN` training with best-checkpoint saving, per-class confidence and sensitivity/specificity analysis, confusion matrix, and misclassification inspection.
+- `HGR_PyTorch.ipynb` — Primary PyTorch implementation featuring a stratified train/validation split, `SignLanguageCNN` training with best-checkpoint saving, per-class confidence and sensitivity/specificity analysis, confusion matrix, and misclassification analysis.
 - `HGR_Tensorflow.ipynb` — Baseline TensorFlow/Keras CNN implementation for Sign Language MNIST classification.
 - `ASL_Gradio_App.ipynb` — Interactive Gradio UI powered by the trained PyTorch model (`best_sign_language_cnn.pth`), supporting image uploads, webcam capture, and preloaded test samples.
 - `HGR_Images.ipynb` — Utility script to export sample `28x28` grayscale images per ASL letter from the CSV dataset.
@@ -15,9 +15,9 @@ Designed and trained a Convolutional Neural Network (CNN) in PyTorch to classify
 - `requirements.txt` — Python dependencies required to run the notebooks and Gradio app.
 
 ## Dataset Description
-The dataset contains `28x28` grayscale images (`0`–`255`) of `24` out of `26` letters of the English alphabet (`J` and `Z` are omitted as they require motion). The raw data is provided as flattened pixel rows across separate training and test CSV files.
+The dataset contains `28x28` grayscale images (`0`–`255`) of `24` out of `26` letters of the English alphabet (`J` and `Z` are not included as they require motion). The raw data is provided as flattened pixel rows across separate training and test CSV files.
 
-To create the original dataset, an ImageMagick pipeline cropped images to hands-only, converted them to grayscale, resized them to `28x28`, and generated `50+` variations per sample using resampling filters (`Mitchell`, `Robidoux`, `Catrom`, `Spline`, `Hermite`), `5%` random pixelation, `+/- 15%` brightness/contrast shifts, and `3`-degree rotations.
+To create the original dataset, an ImageMagick pipeline cropped images around the hand region, converted them to grayscale, resized them to `28x28`, and generated `50+` variations per sample using resampling filters (`Mitchell`, `Robidoux`, `Catrom`, `Spline`, `Hermite`), `5%` random pixelation, `+/- 15%` brightness/contrast shifts, and `3`-degree rotations.
 - **Title:** Sign Language MNIST
 - **URL:** https://www.kaggle.com/datasets/datamunge/sign-language-mnist
 
@@ -27,7 +27,7 @@ To prevent test-set leakage during hyperparameter and learning-rate scheduling, 
 | Split | Samples | Columns / Shape | Purpose |
 | :--- | :---: | :---: | :--- |
 | **Training (`X_tr`)** | `23,336` | `28 x 28 x 1` (from `27,455` train rows) | Model weight updates with online data augmentation |
-| **Validation (`X_val`)** | `4,119` | `28 x 28 x 1` (15% stratified split) | `ReduceLROnPlateau` scheduling & best-model checkpointing |
+| **Validation (`X_val`)** | `4,119` | `28 x 28 x 1` (15% stratified split) | Learning-rate scheduling (`ReduceLROnPlateau`) & best-model checkpointing |
 | **Test (`X_test`)** | `7,172` | `28 x 28 x 1` (`785` CSV columns) | Unbiased final accuracy, confidence margin, and confusion matrix evaluation |
 
 ### Preprocessing & Data Augmentation
