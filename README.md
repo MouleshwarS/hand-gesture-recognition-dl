@@ -10,8 +10,8 @@ Designed and trained a Convolutional Neural Network (CNN) in PyTorch to classify
 The dataset contains `28x28` grayscale images (`0`–`255`) of `24` out of `26` letters of the English alphabet (`J` and `Z` are not included as they require motion). The raw data is provided as flattened pixel rows across separate training and test CSV files.
 
 To create the original dataset, an ImageMagick pipeline cropped images around the hand region, converted them to grayscale, resized them to `28x28`, and generated `50+` variations per sample using resampling filters (`Mitchell`, `Robidoux`, `Catrom`, `Spline`, `Hermite`), `5%` random pixelation, `+/- 15%` brightness/contrast shifts, and `3`-degree rotations.
-- **Title:** Sign Language MNIST
-- **URL:** https://www.kaggle.com/datasets/datamunge/sign-language-mnist
+
+[Sign Language MNIST (Kaggle)](https://www.kaggle.com/datasets/datamunge/sign-language-mnist)
 
 ### Data Splits
 To prevent test-set leakage during hyperparameter and learning-rate scheduling, the original training set is split `85% / 15%` (stratified by class) into dedicated training and validation sets, keeping the test set completely unseen until final evaluation:
