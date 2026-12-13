@@ -1,18 +1,10 @@
 # Hand Gesture Recognition Using PyTorch and Gradio
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MouleshwarS/hand-gesture-recognition-dl/blob/main/ASL_Gradio_App.ipynb)
-
 Designed and trained a Convolutional Neural Network (CNN) in PyTorch to classify static American Sign Language (ASL) hand gestures from the Sign Language MNIST dataset, and an interactive Gradio web interface for real-time image and webcam inference.
 
 ## Project Structure
-- `HGR_EDA.ipynb` — Exploratory Data Analysis covering class balance across splits, 24-class gesture grids, pixel intensity/contrast distributions, class-average prototype heatmaps (`E`/`M`/`S` overlap analysis), and 2D PCA projections.
-- `HGR_PyTorch.ipynb` — Primary PyTorch implementation featuring a stratified train/validation split, `SignLanguageCNN` training with best-checkpoint saving, per-class confidence and sensitivity/specificity analysis, confusion matrix, and misclassification analysis.
-- `HGR_Tensorflow.ipynb` — Baseline TensorFlow/Keras CNN implementation for Sign Language MNIST classification.
-- `ASL_Gradio_App.ipynb` — Interactive Gradio UI powered by the trained PyTorch model (`best_sign_language_cnn.pth`), supporting image uploads, webcam capture, and preloaded test samples.
-- `HGR_Images.ipynb` — Utility script to export sample `28x28` grayscale images per ASL letter from the CSV dataset.
-- `best_sign_language_cnn.pth` — Saved PyTorch model weights from the lowest validation-loss checkpoint.
-- `sample_images/` — Labeled `28x28` sample images (`A`–`Y`, excluding `J` and `Z`) for instant testing in Gradio.
-- `requirements.txt` — Python dependencies required to run the notebooks and Gradio app.
+- `notebooks/` — Exploratory data analysis (`HGR_EDA.ipynb`), sample image extraction (`HGR_Images.ipynb`), and CNN training/evaluation notebooks in PyTorch (`HGR_PyTorch.ipynb`) and TensorFlow (`HGR_Tensorflow.ipynb`).
+- `asl-gradio-app/` — Standalone Gradio web application (`app.py`), dependency manifest (`requirements.txt`), trained PyTorch model weights (`best_sign_language_cnn.pth`), and labeled `28x28` sample images (`sample_images/`).
 
 ## Dataset Description
 The dataset contains `28x28` grayscale images (`0`–`255`) of `24` out of `26` letters of the English alphabet (`J` and `Z` are not included as they require motion). The raw data is provided as flattened pixel rows across separate training and test CSV files.
@@ -56,13 +48,7 @@ Implemented in PyTorch (`SignLanguageCNN`) using three convolutional feature-ext
 
 ## Quick Start
 
-### Option 1: Run Instantly in Google Colab (Zero Setup)
-1. Click the **Open in Colab** badge at the top of this README.
-2. Run all cells (`Runtime → Run all`)—the notebook automatically clones the model weights and sample images and launches an interactive Gradio web interface in the browser.
-
-### Option 2: Run Locally
-1. **Clone the repository and install dependencies:**
+1. **Clone the repository and navigate to the app directory:**
    ```bash
-   git clone [https://github.com/MouleshwarS/hand-gesture-recognition-dl.git](https://github.com/MouleshwarS/hand-gesture-recognition-dl.git)
-   cd hand-gesture-recognition-dl
-   pip install -r requirements.txt
+   git clone https://github.com/MouleshwarS/hand-gesture-recognition-dl.git
+   cd hand-gesture-recognition-dl/asl-gradio-app
