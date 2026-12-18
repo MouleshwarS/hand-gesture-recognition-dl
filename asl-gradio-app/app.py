@@ -97,19 +97,19 @@ def predict_sign(image: Image.Image):
     preview_28 = img_28.resize((224, 224), Image.Resampling.NEAREST)
     return confidences, preview_28
 
-
 asl_theme = Soft(
     primary_hue=colors.teal,
     secondary_hue=colors.slate,
     neutral_hue=colors.slate,
+    text_size=sizes.text_lg,  # <-- bumps the whole app up one size (sm, md, lg)
     font=[
-        GoogleFont("Plus Jakarta Sans"),
+        GoogleFont("Atkinson Hyperlegible"),
         "ui-sans-serif",
         "system-ui",
         "sans-serif",
     ],
     font_mono=[
-        GoogleFont("JetBrains Mono"),
+        GoogleFont("IBM Plex Mono"),
         "ui-monospace",
         "monospace",
     ],
