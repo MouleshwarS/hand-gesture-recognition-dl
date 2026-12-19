@@ -2,9 +2,17 @@
 
 Designed and trained a Convolutional Neural Network (CNN) in PyTorch to classify static American Sign Language (ASL) hand gestures from the Sign Language MNIST dataset, and an interactive Gradio web interface for real-time image and webcam inference.
 
-## Project Structure
-- `notebooks/` — Exploratory data analysis (`HGR_EDA.ipynb`), sample image extraction (`HGR_Images.ipynb`), and CNN training/evaluation notebooks in PyTorch (`HGR_PyTorch.ipynb`) and TensorFlow (`HGR_Tensorflow.ipynb`).
-- `asl-gradio-app/` — Standalone Gradio web application (`app.py`), dependency manifest (`requirements.txt`), trained PyTorch model weights (`best_sign_language_cnn.pth`), and labeled `28x28` sample images (`sample_images/`).
+## Repository Structure
+
+<details>
+<summary><b>Click to expand the repository structure</b></summary>
+
+<br>
+
+- **`notebooks/`** — Exploratory data analysis (`HGR_EDA.ipynb`), sample image extraction (`HGR_Images.ipynb`), and CNN training/evaluation notebooks in PyTorch (`HGR_PyTorch.ipynb`) and TensorFlow (`HGR_Tensorflow.ipynb`).
+- **`asl-gradio-app/`** — Standalone Gradio web application (`app.py`), dependency manifest (`requirements.txt`), trained PyTorch model weights (`best_sign_language_cnn.pth`), and labeled `28x28` sample images (`sample_images/`).
+
+</details>
 
 ## Dataset Description
 The dataset contains `28x28` grayscale images (`0`–`255`) of `24` out of `26` letters of the English alphabet (`J` and `Z` are not included as they require motion). The raw data is provided as flattened pixel rows across separate training and test CSV files.
